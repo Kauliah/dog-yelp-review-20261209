@@ -14,6 +14,7 @@ checks, and the judge compares it two at a time against other dogs'
 reviews, weighing dog logic before the punchline.
 """
 
+import argparse
 import os
 import sys
 
@@ -67,6 +68,19 @@ def validate(review: str) -> list[str]:
     return problems
 
 
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    """Parse the command line: where to write the review."""
+    parser = argparse.ArgumentParser(
+        description="Write a dog's one-line Yelp review to entry.txt."
+    )
+    parser.add_argument(
+        "--output-dir",
+        default="/output",
+        help="directory to write entry.txt into (default: /output)",
+    )
+    return parser.parse_args(argv)
+
+
 def main(output_dir: str = "/output") -> int:
     review = build_review()
     problems = validate(review)
@@ -86,4 +100,4 @@ def main(output_dir: str = "/output") -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main(parse_args().output_dir))
